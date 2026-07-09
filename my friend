@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para ti Mamá ❤️</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle, #ff758c 0%, #ff7eb3 100%);
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            color: white;
+            text-align: center;
+            flex-direction: column;
+            cursor: pointer; /* පරිශීලකයාට ක්ලික් කිරීමට පෙළඹවීමක් ඇති කිරීමට */
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            max-width: 90%;
+            width: 400px;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 5px;
+        }
+
+        .tap-instruction {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+            font-style: italic;
+            margin-top: 15px;
+        }
+
+        /* Heart Animation */
+        .heart {
+            font-size: 50px;
+            color: #ff0043;
+            animation: beat .25s infinite alternate;
+            transform-origin: center;
+            display: inline-block;
+            margin: 20px 0;
+        }
+
+        @keyframes beat {
+            to { transform: scale(1.2); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hidden Audio Player Container */
+        .audio-container {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="heart">❤️</div>
+        <h1>my dear friend dont worry</h1>
+        <p>oya oya iskoleta teruna eka ganaduken inna epa . oya select une niyama pich ekakata oyata iyenne e pich eke match eka play karanna tiyenne  ❤️</p>
+        <p class="tap-instruction">(සිංදුව ඇසීමට තිරය මත ඕනෑම තැනක ස්පර්ශ කරන්න)</p>
+    </div>
+
+    <div class="audio-container">
+        <iframe id="youtube-audio" width="1" height="1" src="https://www.youtube.com/embed/gU9U9UonZbg?enablejsapi=1&controls=0&rel=0" allow="autoplay"></iframe>
+    </div>
+
+    <script>
+        // පරිශීලකයා පිටුව මත ප්‍රථම වරට ක්ලික් කල සැනින් YouTube Player එක ක්‍රියාත්මක කරවීමේ සරල ක්‍රමය
+        document.body.addEventListener('click', function() {
+            var iframe = document.getElementById('youtube-audio');
+            // දැනට පවතින src එකට autoplay එකතු කර රීලෝඩ් කිරීම මඟින් auto-play බ්ලොක් එක මඟහැරීම
+            if (!iframe.src.includes('autoplay=1')) {
+                iframe.src += "&autoplay=1";
+            }
+        }, { once: true }); // මෙම ක්‍රියාවලිය සිදුවන්නේ පළමු ක්ලික් කිරීමේදී පමණි
+    </script>
+
+</body>
+</html>
